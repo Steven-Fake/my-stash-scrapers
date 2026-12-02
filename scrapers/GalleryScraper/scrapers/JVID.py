@@ -65,7 +65,7 @@ class JVID(BaseGalleryScraper):
                 photographer = producer_elem.select_one("p").text.strip()
 
         return ScrapedGallery(
-            title=title,
+            title=f"JVID - {title.strip()}",
             details=details,
             studio=ScrapedStudio(name="JVID"),
             date=date,
