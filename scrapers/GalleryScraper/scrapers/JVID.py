@@ -33,8 +33,9 @@ class JVID(BaseGalleryScraper):
 
         if info_elem := soup.select_one("div.product_info"):
             if details_elem := info_elem.select_one("div.product_description"):
-                text_list = details_elem.stripped_strings
-                details = "\n".join(text_list).strip()
+                for line_break in details_elem.find_all("br"):
+                    line_break.replace_with("\n")
+                details = details_elem.get_text().strip()
 
             if time_elem := info_elem.select_one("div.dateStart"):
                 if search_result := re.search(r"(\d{4} / \d{2} / \d{2})", time_elem.text.strip()):
